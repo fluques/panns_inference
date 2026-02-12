@@ -31,7 +31,7 @@ class AudioTagging(object):
         """
 
         checkpoint_file = 'Cnn14_mAP=0.431.pth'
-        checkpoint_path='{}/panns_data/'.format(str(Path.cwd()))
+        checkpoint_path=str(Path(__file__).resolve().parent / 'panns_data/')
         
         if not os.path.exists(os.path.join(checkpoint_path,checkpoint_file)) or os.path.getsize(os.path.join(checkpoint_path,checkpoint_file)) < 3e8:
             utils = Utils()
@@ -89,7 +89,7 @@ class SoundEventDetection(object):
             interpolate_mode, 'nearest' |'linear'
         """
         checkpoint_file = 'Cnn14_DecisionLevelMax.pth'
-        checkpoint_path='{}/panns_data/'.format(str(Path.cwd()))
+        checkpoint_path=str(Path(__file__).resolve().parent / 'panns_data/')
 
         if not os.path.exists(os.path.join(checkpoint_path,checkpoint_file)) or os.path.getsize(os.path.join(checkpoint_path,checkpoint_file)) < 3e8:
             utils = Utils()

@@ -6,8 +6,10 @@ from .utils import Utils
 
 sample_rate = 32000
 
-labels_csv_path = '{}/panns_data/'.format(str(Path.cwd()))
+labels_csv_path = str(Path(__file__).resolve().parent / 'panns_data/')
 csv_filename = 'class_labels_indices.csv'
+
+
 
 # Download labels if not exist
 if(not os.path.exists(os.path.join(labels_csv_path,csv_filename))):
