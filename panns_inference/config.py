@@ -2,18 +2,20 @@ import os
 import numpy as np
 import csv
 from pathlib import Path
+from .utils import Utils
 
 sample_rate = 32000
 
-labels_csv_path = '{}/panns_data/class_labels_indices.csv'.format(str(Path.home()))
+labels_csv_path = '{}/panns_data/'.format(str(Path.cwd()))
+csv_filename = 'class_labels_indices.csv'
 
 # Download labels if not exist
-if not os.path.isfile(labels_csv_path):
-	os.makedirs(os.path.dirname(labels_csv_path), exist_ok=True)
-	os.system('wget -O "{}" "http://storage.googleapis.com/us_audioset/youtube_corpus/v1/csv/class_labels_indices.csv"'.format(labels_csv_path))
+if(not os.path.exists(os.path.join(labels_csv_path,csv_filename))):
+    utils = Utils()
+    utils.download_file("http://storage.googleapis.com/us_audioset/youtube_corpus/v1/csv/class_labels_indices.csv",labels_csv_path,csv_filename)
 
 # Load label
-with open(labels_csv_path, 'r') as f:
+with open(os.path.join(labels_csv_path,csv_filename), 'r') as f:
     reader = csv.reader(f, delimiter=',')
     lines = list(reader)
 

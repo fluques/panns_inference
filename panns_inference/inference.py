@@ -10,6 +10,8 @@ from .pytorch_utils import move_data_to_device
 from .models import Cnn14, Cnn14_DecisionLevelMax
 from .config import labels, classes_num
 
+from .utils import Utils
+
 
 def create_folder(fd):
     if not os.path.exists(fd):
@@ -27,14 +29,14 @@ class AudioTagging(object):
     def __init__(self, model=None, checkpoint_path=None, device='cuda'):
         """Audio tagging inference wrapper.
         """
-        if not checkpoint_path:
-            checkpoint_path='{}/panns_data/Cnn14_mAP=0.431.pth'.format(str(Path.home()))
-        print('Checkpoint path: {}'.format(checkpoint_path))
+
+        checkpoint_file = 'Cnn14_mAP=0.431.pth'
+        checkpoint_path='{}/panns_data/'.format(str(Path.cwd()))
         
-        if not os.path.exists(checkpoint_path) or os.path.getsize(checkpoint_path) < 3e8:
-            create_folder(os.path.dirname(checkpoint_path))
-            zenodo_path = 'https://zenodo.org/record/3987831/files/Cnn14_mAP%3D0.431.pth?download=1'
-            os.system('wget -O "{}" "{}"'.format(checkpoint_path, zenodo_path))
+        if not os.path.exists(os.path.join(checkpoint_path,checkpoint_file)) or os.path.getsize(os.path.join(checkpoint_path,checkpoint_file)) < 3e8:
+            utils = Utils()
+            utils.download_file('https://zenodo.org/record/3987831/files/Cnn14_mAP%3D0.431.pth?download=1',checkpoint_path,checkpoint_file)
+
 
         if device == 'cuda' and torch.cuda.is_available():
             self.device = 'cuda'
@@ -52,7 +54,7 @@ class AudioTagging(object):
         else:
             self.model = model
 
-        checkpoint = torch.load(checkpoint_path, map_location=self.device)
+        checkpoint = torch.load(os.path.join(checkpoint_path,checkpoint_file), map_location=self.device)
         self.model.load_state_dict(checkpoint['model'])
 
         # Parallel
@@ -86,13 +88,13 @@ class SoundEventDetection(object):
             device: str, 'cpu' | 'cuda'
             interpolate_mode, 'nearest' |'linear'
         """
-        if not checkpoint_path:
-            checkpoint_path='{}/panns_data/Cnn14_DecisionLevelMax.pth'.format(str(Path.home()))
-        print('Checkpoint path: {}'.format(checkpoint_path))
+        checkpoint_file = 'Cnn14_DecisionLevelMax.pth'
+        checkpoint_path='{}/panns_data/'.format(str(Path.cwd()))
 
-        if not os.path.exists(checkpoint_path) or os.path.getsize(checkpoint_path) < 3e8:
-            create_folder(os.path.dirname(checkpoint_path))
-            os.system('wget -O "{}" https://zenodo.org/record/3987831/files/Cnn14_DecisionLevelMax_mAP%3D0.385.pth?download=1'.format(checkpoint_path))
+        if not os.path.exists(os.path.join(checkpoint_path,checkpoint_file)) or os.path.getsize(os.path.join(checkpoint_path,checkpoint_file)) < 3e8:
+            utils = Utils()
+            utils.download_file('https://zenodo.org/record/3987831/files/Cnn14_DecisionLevelMax_mAP%3D0.385.pth?download=1',checkpoint_path,checkpoint_file)
+
 
         if device == 'cuda' and torch.cuda.is_available():
             self.device = 'cuda'
@@ -110,7 +112,7 @@ class SoundEventDetection(object):
         else:
             self.model = model
         
-        checkpoint = torch.load(checkpoint_path, map_location=self.device)
+        checkpoint = torch.load(os.path.join(checkpoint_path,checkpoint_file), map_location=self.device)
         self.model.load_state_dict(checkpoint['model'])
 
         # Parallel
